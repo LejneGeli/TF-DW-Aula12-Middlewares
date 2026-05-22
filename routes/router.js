@@ -18,6 +18,7 @@ import swaggerUi from 'swagger-ui-express';
 import LoginController from '../app/Http/Controllers/LoginController.js';
 import AuthMiddleware from '../app/Http/Middlewares/AuthMiddleware.js';
 import SwaggerDoc from '../app/Http/SwaggerDoc.js';
+import LogMiddleware from '../app/Http/Middlewares/LogMiddleware.js';   
 
 const router = Router();
 
@@ -38,6 +39,8 @@ router.use(express.urlencoded({ extended: true }));
  * Adiciona suporte a multipart/form-data para envio de arquivos
  */
 router.use(fileUpload());
+
+router.use(LogMiddleware);
 
 /**
  * Rota para obter um arquivo específico
